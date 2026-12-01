@@ -1,0 +1,7 @@
+
+progress.natureonzoom.win {
+	encode zstd gzip
+	reverse_proxy 172.19.0.1:18148 {
+		header_up X-Progress-Client {remote_host}
+	}
+}

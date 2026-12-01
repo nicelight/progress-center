@@ -1,0 +1,13 @@
+dist/
+site.tar.gz
+.env
+.env.*
+!.env.example
+.dev.vars
+node_modules/
+test-results/
+screenshots/
+.openai/
+*.sqlite
+*.sqlite-*
+/img.png
