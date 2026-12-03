@@ -142,13 +142,13 @@
   border-radius: inherit;
   z-index: -2;
   pointer-events: none;
-  background: linear-gradient(145deg, #eff9fc, #fff 45%, #fcf4fa);
+  background: linear-gradient(145deg, #f7fbfe, #fff 45%, #fcf4fa);
 }
 .quiz-aurora i {
   position: absolute;
   inset: -14%;
   background: radial-gradient(ellipse 90% 66% at 85% 0%,
-    transparent 55%, #a5eee124 67%, #88ddd687 75%, #c0ebff96 79%, transparent 90%);
+    transparent 55%, #bcdfef12 67%, #96cde924 75%, #b4e1f32b 79%, transparent 90%);
   transform: rotate(-14deg);
 }
 .quiz-aurora i:nth-child(2) {
