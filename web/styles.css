@@ -134,3 +134,25 @@
   50% { opacity: .42; transform: scale(1); }
 }
 @media print { .quiz-star { display: none; } }
+
+@media screen {
+  .quiz-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    border-radius: inherit;
+    pointer-events: none;
+    background:
+      radial-gradient(ellipse at 4% 18%, #c6e5f1, transparent 58%),
+      radial-gradient(ellipse at 94% 84%, #eed8de, transparent 55%);
+    opacity: .18;
+  }
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  .quiz-card::before { animation: quiz-glow 12s ease-in-out infinite alternate; }
+}
+@keyframes quiz-glow {
+  from { opacity: .10; }
+  to { opacity: .28; }
+}
