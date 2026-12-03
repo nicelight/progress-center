@@ -37,7 +37,9 @@ function setupQuizStars() {
   }
 
   function update() {
-    if (inView && !document.hidden && !reducedMotion.matches) {
+    const active = inView && !document.hidden && !reducedMotion.matches;
+    card.classList.toggle('aurora-active', active);
+    if (active) {
       if (!stars.size) {
         const count = targetCount();
         for (let i = 0; i < count; i++) addStar(true);
