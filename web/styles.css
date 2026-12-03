@@ -153,7 +153,8 @@
 }
 .quiz-aurora i:nth-child(2) {
   background: radial-gradient(ellipse 82% 70% at 4% 100%,
-    transparent 50%, #d1c0f561 65%, #b9b4f5a3 72%, #f2d5ec85 79%, transparent 91%);
+    transparent 24%, #d5c9f312 35%, #cfc2f348 50%, #c8baf26b 64%,
+    #c9bdf573 72%, #d7c7f266 82%, #e4d2ee40 94%, #efdeee12 105%, transparent 116%);
   transform: rotate(9deg);
 }
 .quiz-aurora i:nth-child(3) {
