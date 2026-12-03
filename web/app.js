@@ -9,6 +9,50 @@ const dialog = document.querySelector('#site-dialog');
 const dialogContent = document.querySelector('#dialog-content');
 const state = { step: 0, years: '', months: '', ageMonths: null, chronologicalAgeMonths: null, correctedAge: false, correctedMonths: '', answers: {}, result: null, requestId: null, submission: 'idle' };
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+function setupQuizStars() {
+  const stars = new Set();
+  let inView = false;
+  const random = (min, max) => min + Math.random() * (max - min);
+  const targetCount = () => Math.floor(random(3, 8));
+
+  function addStar(initial = false) {
+    const star = document.createElement('span');
+    const duration = random(2, 6);
+    star.className = 'quiz-star';
+    star.setAttribute('aria-hidden', 'true');
+    star.style.left = random(2, 95) + '%';
+    star.style.top = random(2, 95) + '%';
+    star.style.width = random(4, 13) + 'px';
+    star.style.animationDuration = duration + 's';
+    star.style.animationDelay = (initial ? -random(0, duration * .8) : 0) + 's';
+    star.addEventListener('animationend', () => {
+      stars.delete(star);
+      star.remove();
+      // Change the density gradually while the other stars finish their cycles.
+      const count = Math.min(2, targetCount() - stars.size);
+      for (let i = 0; i < count; i++) addStar();
+    }, { once: true });
+    stars.add(star);
+    card.prepend(star);
+  }
+
+  function update() {
+    if (inView && !document.hidden && !reducedMotion.matches) {
+      if (!stars.size) {
+        const count = targetCount();
+        for (let i = 0; i < count; i++) addStar(true);
+      }
+    } else {
+      for (const star of stars) star.remove();
+      stars.clear();
+    }
+  }
+  new IntersectionObserver(([entry]) => { inView = entry.isIntersecting; update(); }).observe(card);
+  document.addEventListener('visibilitychange', update);
+  reducedMotion.addEventListener('change', update);
+}
+setupQuizStars();
+
 let lastDialogTrigger, toastTimer, consultation;
 function esc(value) { return String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
 function plural(n, forms) { const a = n % 10, b = n % 100; return forms[b >= 11 && b <= 19 ? 2 : a === 1 ? 0 : a >= 2 && a <= 4 ? 1 : 2]; }
