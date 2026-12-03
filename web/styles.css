@@ -125,7 +125,7 @@
   z-index: -1;
   pointer-events: none;
   aspect-ratio: 1;
-  background: #68b5ea;
+  background: #fff;
   clip-path: polygon(50% 0, 63% 36%, 100% 50%, 63% 63%, 50% 100%, 37% 63%, 0 50%, 37% 36%);
   animation: quiz-glimmer ease-in-out both;
 }
