@@ -27,7 +27,7 @@ test('Telegram preserves the draft while Instagram uses only its supported chat 
   assert.equal(url.searchParams.get('text'), text);
   assert.equal(url.searchParams.has('profile'), false);
   assert.equal(messengerUrl('instagram', text), 'https://ig.me/m/progress.center.tj');
-  assert.equal(new URL(messengerUrl('telegram', text)).pathname, '/+992927500555');
+  assert.equal(new URL(messengerUrl('telegram', text)).pathname, '/mmasumova');
 });
 
 test('public contact configuration cannot inject redirects, credentials or alternate protocols', () => {

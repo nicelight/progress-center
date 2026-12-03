@@ -5,7 +5,7 @@ const MAX_TELEGRAM_RESPONSE_BYTES = 64 * 1024;
 const TELEGRAM_TIMEOUT_MS = 8000;
 const MAX_MESSAGE_LENGTH = 3900;
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
-const DEFAULT_TELEGRAM_CONTACT_URL = 'https://t.me/+992927500555';
+const DEFAULT_TELEGRAM_CONTACT_URL = 'https://t.me/mmasumova';
 const TELEGRAM_CONTACT_PATH = /^\/(?:[A-Za-z][A-Za-z0-9_]{3,31}|\+[1-9][0-9]{6,14})\/?$/;
 const TELEGRAM_RESERVED_PATHS = new Set(['addemoji', 'addstickers', 'addlist', 'addtheme', 'addstyle', 'auth', 'boost', 'call', 'confirmphone', 'contact', 'giftcode', 'invoice', 'joinchat', 'login', 'proxy', 'resolve', 'setlanguage', 'share', 'socks', 'web']);
 

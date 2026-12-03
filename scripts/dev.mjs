@@ -42,7 +42,7 @@ const server = createServer(async (req, res) => {
     const scenario = referrer.searchParams.get('scenario');
     if (localConsultationQA && url.pathname === '/api/config') {
       res.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
-      res.end(JSON.stringify({ telegramReady: scenario !== 'notconfigured', telegramContactUrl: 'https://t.me/+992927500555' })); return;
+      res.end(JSON.stringify({ telegramReady: scenario !== 'notconfigured', telegramContactUrl: 'https://t.me/mmasumova' })); return;
     }
     if (localConsultationQA && url.pathname === '/api/consultations' && req.method === 'POST') {
       // These fixtures simulate transport outcomes only. They never call handleApi

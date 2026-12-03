@@ -5,7 +5,7 @@ import { VERSION, getQuestions, validateAnswers } from '../shared/questionnaire.
 
 const origin = 'https://progress.example';
 const env = { TELEGRAM_BOT_TOKEN: '123456:TEST_TOKEN_NOT_REAL', TELEGRAM_CHAT_ID: '123456789' };
-const defaultContactUrl = 'https://t.me/+992927500555';
+const defaultContactUrl = 'https://t.me/mmasumova';
 
 function answersFor(ageMonths, largest = false) {
   return Object.fromEntries(getQuestions(ageMonths).map((question) => {
@@ -56,7 +56,7 @@ test('contact config accepts only HTTPS t.me username or phone links without que
     ['', defaultContactUrl],
     ['https://t.me/Example_center', 'https://t.me/Example_center'],
     [' https://t.me/Example_center/ ', 'https://t.me/Example_center'],
-    ['https://t.me/+992927500555', defaultContactUrl],
+    ['https://t.me/mmasumova', defaultContactUrl],
     ['https://t.me/+1234567890', 'https://t.me/+1234567890'],
     ['http://t.me/Example_center', defaultContactUrl],
     ['https://t.me.evil.example/Example_center', defaultContactUrl],

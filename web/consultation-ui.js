@@ -153,7 +153,7 @@ export function setupConsultation(getState) {
   fetch('/api/config', { credentials: 'same-origin', cache: 'no-store', signal: AbortSignal.timeout?.(6000) })
     .then(response => response.ok ? response.json() : Promise.reject(new Error('Configuration unavailable')))
     .then(config => { contactUrl = telegramContactUrl(config.telegramContactUrl); refresh(); })
-    .catch(() => { /* The published center phone remains the fallback contact. */ });
+    .catch(() => { /* The default staff username remains available. */ });
   refresh();
   return { refresh, reset };
 }

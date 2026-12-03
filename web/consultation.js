@@ -1,7 +1,7 @@
 // Messenger links contain only a short greeting, age and an opaque reference.
 // Developmental answers are sent separately to the same-origin API after consent.
 export const INSTAGRAM_CHAT_URL = 'https://ig.me/m/progress.center.tj';
-export const DEFAULT_TELEGRAM_CONTACT_URL = 'https://t.me/+992927500555';
+export const DEFAULT_TELEGRAM_CONTACT_URL = 'https://t.me/mmasumova';
 
 export function consultationCode(requestId) {
   return /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(requestId || '')
